@@ -1,0 +1,17 @@
+# front_camera_driver 的产品参数（Orbbec orbbec_camera 节点）。
+# Gemini 335Le 网络相机，本机网段地址 192.168.2.10，驱动默认控制端口 8090。
+# 节点以命名空间 front_camera、节点名 front_camera_driver 启动，故参数节名为 front_camera/front_camera_driver；
+# 点云话题由启动文件重映射为 /front_camera/points（驱动默认发布 depth/points）。
+# TF 由整机 URDF 发布，故 publish_tf 为 false，避免与 robot_state_publisher 重复。
+# 本文件是没有匹配机型时的回退值，当前与 M7WA 相同；机型差异写入 front_camera_driver_<机型>.yaml。
+# 与 zotorq_bringup 的 config/front_camera_driver/ 内容相同，便于单独编译、测试本包。
+front_camera/front_camera_driver:
+  ros__parameters:
+    camera_name: front_camera
+    enumerate_net_device: false
+    net_device_ip: "192.168.2.10"
+    net_device_port: 8090
+    enable_color: true
+    enable_depth: true
+    enable_point_cloud: true
+    publish_tf: false
